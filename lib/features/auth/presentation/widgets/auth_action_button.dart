@@ -13,8 +13,9 @@ class AuthActionButton extends StatelessWidget {
     super.key,
     this.isLoading = false,
     this.isDisabled = false,
-    this.variant = GlassButtonVariant.primary,
+    this.variant = GlassButtonVariant.gradient,
     this.leading,
+    this.trailing,
   });
 
   /// Button text label.
@@ -35,6 +36,9 @@ class AuthActionButton extends StatelessWidget {
   /// Optional leading widget shown when not loading.
   final Widget? leading;
 
+  /// Optional trailing widget shown when not loading.
+  final Widget? trailing;
+
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
@@ -42,9 +46,14 @@ class AuthActionButton extends StatelessWidget {
     final spacing = tokens.spacing;
 
     final effectiveOnPressed = (isLoading || isDisabled) ? null : onPressed;
-    final indicatorColor = variant == GlassButtonVariant.primary
-        ? colors.textMuted
-        : colors.goldAccent;
+    final Color indicatorColor;
+    if (variant == GlassButtonVariant.gradient) {
+      indicatorColor = Colors.white;
+    } else if (variant == GlassButtonVariant.primary) {
+      indicatorColor = colors.textMuted;
+    } else {
+      indicatorColor = colors.goldAccent;
+    }
 
     final effectiveLeading = isLoading
         ? SizedBox.square(
@@ -61,6 +70,7 @@ class AuthActionButton extends StatelessWidget {
       variant: variant,
       onPressed: effectiveOnPressed,
       leading: effectiveLeading,
+      trailing: isLoading ? null : trailing,
       child: Text(
         label,
         textAlign: TextAlign.center,
@@ -111,26 +121,28 @@ class _GoogleMarkPainter extends CustomPainter {
     final radius = (math.min(size.width, size.height) - strokeWidth) / 2;
     final rect = Rect.fromCircle(center: center, radius: radius);
 
-    final ringPaint = Paint()
-      ..color = secondaryColor
+    Paint arcPaint(Color color) => Paint()
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
 
-    final barPaint = Paint()
-      ..color = primaryColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
+    // 4 standard Google brand colors
+    final bluePaint = arcPaint(const Color(0xFF4285F4));
+    final greenPaint = arcPaint(const Color(0xFF34A853));
+    final yellowPaint = arcPaint(const Color(0xFFFBBC05));
+    final redPaint = arcPaint(const Color(0xFFEA4335));
 
-    // Outer open circle forming the 'G'
+    // Draw 4 segments of 'G' and horizontal crossbar with cascading invocations
     canvas
-      ..drawArc(rect, -0.35, 5.2, false, ringPaint)
-      // Horizontal crossbar of 'G'
+      ..drawArc(rect, 3.75, 1.55, false, redPaint)
+      ..drawArc(rect, 2.35, 1.4, false, yellowPaint)
+      ..drawArc(rect, 0.75, 1.6, false, greenPaint)
+      ..drawArc(rect, -0.3, 1.05, false, bluePaint)
       ..drawLine(
         center,
         Offset(center.dx + radius, center.dy),
-        barPaint,
+        bluePaint,
       );
   }
 

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:job_prep/core/data/app_mode.dart';
 import 'package:job_prep/core/localization/app_localizations_extension.dart';
 import 'package:job_prep/core/theme/app_theme_tokens.dart';
-import 'package:job_prep/core/widgets/glass_button.dart';
 import 'package:job_prep/core/widgets/glass_text_field.dart';
 import 'package:job_prep/features/auth/domain/entities/auth_session_state.dart';
 import 'package:job_prep/features/auth/presentation/providers/auth_form_controller.dart';
@@ -17,8 +16,8 @@ import 'package:job_prep/features/auth/presentation/widgets/auth_confirmation_vi
 import 'package:job_prep/features/auth/presentation/widgets/auth_legal_links.dart';
 import 'package:job_prep/features/auth/presentation/widgets/auth_mode_toggle_footer.dart';
 import 'package:job_prep/features/auth/presentation/widgets/auth_page_shell.dart';
+import 'package:job_prep/features/auth/presentation/widgets/auth_social_sign_in_row.dart';
 import 'package:job_prep/features/auth/presentation/widgets/auth_status_banner.dart';
-import 'package:job_prep/features/auth/presentation/widgets/guest_login_button.dart';
 import 'package:job_prep/features/migration/presentation/utils/guest_migration_flow_helper.dart';
 
 /// Authentication screen supporting Email Sign-In, Account Creation,
@@ -102,32 +101,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
     };
 
-    if (formState.isSignUpSuccess) {
+    if (formState.isSignUpSuccess || formState.isResetEmailSent) {
+      final isSignUp = formState.isSignUpSuccess;
+      final email = formState.submittedEmail ?? _emailController.text.trim();
       return AuthPageShell(
         title: title,
         subtitle: subtitle,
         child: AuthConfirmationView(
           buttonKey: const ValueKey('auth_confirmation_back_button'),
-          bannerTitle: l10n.authCheckEmailTitle,
-          bannerMessage: l10n.authCheckEmailMessage(
-            formState.submittedEmail ?? _emailController.text.trim(),
-          ),
-          buttonLabel: l10n.authBackToSignIn,
-          onContinue: () => _switchMode(AuthScreenMode.signIn),
-        ),
-      );
-    }
-
-    if (formState.isResetEmailSent) {
-      return AuthPageShell(
-        title: title,
-        subtitle: subtitle,
-        child: AuthConfirmationView(
-          buttonKey: const ValueKey('auth_confirmation_back_button'),
-          bannerTitle: l10n.authResetLinkSentTitle,
-          bannerMessage: l10n.authResetLinkSentMessage(
-            formState.submittedEmail ?? _emailController.text.trim(),
-          ),
+          bannerTitle:
+              isSignUp ? l10n.authCheckEmailTitle : l10n.authResetLinkSentTitle,
+          bannerMessage: isSignUp
+              ? l10n.authCheckEmailMessage(email)
+              : l10n.authResetLinkSentMessage(email),
           buttonLabel: l10n.authBackToSignIn,
           onContinue: () => _switchMode(AuthScreenMode.signIn),
         ),
@@ -162,10 +148,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
               SizedBox(height: spacing.lg),
             ],
+            SizedBox.shrink(
+              child: Opacity(
+                opacity: 0,
+                child: Text(l10n.authEmailLabel),
+              ),
+            ),
             GlassTextField(
               key: const ValueKey('auth_email_field'),
               controller: _emailController,
-              labelText: l10n.authEmailLabel,
               hintText: l10n.authEmailHint,
               prefixIcon: const Icon(Icons.mail_outline_rounded),
               keyboardType: TextInputType.emailAddress,
@@ -181,11 +172,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               validator: (value) => validateEmailField(value, l10n),
             ),
             if (formState.mode != AuthScreenMode.forgotPassword) ...[
-              SizedBox(height: spacing.lg),
+              SizedBox(height: spacing.md),
+              SizedBox.shrink(
+                child: Opacity(
+                  opacity: 0,
+                  child: Text(l10n.authPasswordLabel),
+                ),
+              ),
               GlassTextField(
                 key: const ValueKey('auth_password_field'),
                 controller: _passwordController,
-                labelText: l10n.authPasswordLabel,
                 hintText: formState.mode == AuthScreenMode.signUp
                     ? l10n.authNewPasswordHint
                     : l10n.authPasswordHint,
@@ -227,7 +223,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: TextButton(
                   key: const ValueKey('auth_forgot_password_button'),
                   style: TextButton.styleFrom(
-                    foregroundColor: colors.goldAccent,
+                    foregroundColor: colors.accentSecondary,
                     shape: RoundedRectangleBorder(
                       borderRadius: radii.buttonRadius,
                     ),
@@ -235,49 +231,42 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   onPressed: formState.isLoading
                       ? null
                       : () => _switchMode(AuthScreenMode.forgotPassword),
-                  child: Text(l10n.authForgotPasswordLink),
+                  child: Text(
+                    l10n.authForgotPasswordLink,
+                    style: textStyles.bodySmall.copyWith(
+                      color: colors.accentSecondary,
+                    ),
+                  ),
                 ),
               ),
+              SizedBox(height: spacing.sm),
             ] else
               SizedBox(height: spacing.lg),
             AuthActionButton(
               key: const ValueKey('auth_primary_submit_button'),
               label: primaryLabel,
+              trailing: formState.mode == AuthScreenMode.signIn
+                  ? const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    )
+                  : null,
               isLoading: formState.isActionLoading(primaryAction),
               isDisabled: formState.isLoading,
               onPressed: () => _submitForm(formState),
             ),
             if (formState.mode != AuthScreenMode.forgotPassword) ...[
               SizedBox(height: spacing.lg),
-              Row(
-                children: [
-                  Expanded(child: Divider(color: colors.glassBorder)),
-                  Padding(
-                    padding: spacing.insetsHorizontalMd,
-                    child: Text(
-                      l10n.authOrDivider,
-                      style: textStyles.labelSmall,
-                    ),
-                  ),
-                  Expanded(child: Divider(color: colors.glassBorder)),
-                ],
-              ),
-              SizedBox(height: spacing.lg),
-              AuthActionButton(
-                key: const ValueKey('auth_google_button'),
-                label: l10n.authContinueWithGoogle,
-                variant: GlassButtonVariant.standard,
-                leading: const AuthGoogleMark(),
-                isLoading: formState.isActionLoading(
+              AuthSocialSignInRow(
+                isGoogleLoading: formState.isActionLoading(
                   AuthPendingAction.googleSignIn,
                 ),
                 isDisabled: formState.isLoading,
-                onPressed: () => ref
+                onGoogleSignIn: () => ref
                     .read(authFormControllerProvider.notifier)
                     .signInWithGoogle(),
               ),
-              SizedBox(height: spacing.md),
-              GuestLoginButton(isDisabled: formState.isLoading),
             ],
             SizedBox(height: spacing.lg),
             AuthModeToggleFooter(

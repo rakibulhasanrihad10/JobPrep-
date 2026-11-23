@@ -15,11 +15,15 @@ class GuestLoginButton extends ConsumerWidget {
   /// Creates a [GuestLoginButton].
   const GuestLoginButton({
     required this.isDisabled,
+    this.showDisclaimer = true,
     super.key,
   });
 
   /// Whether button is disabled while auth actions are pending.
   final bool isDisabled;
+
+  /// Whether to render the device storage disclaimer text beneath the button.
+  final bool showDisclaimer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,6 +39,8 @@ class GuestLoginButton extends ConsumerWidget {
       children: [
         GlassButton(
           key: const ValueKey('auth_continue_without_account_button'),
+          width: double.infinity,
+          leading: const Icon(Icons.person_outline_rounded, size: 18),
           onPressed: isDisabled
               ? null
               : () async {
@@ -55,17 +61,33 @@ class GuestLoginButton extends ConsumerWidget {
                     }
                   }
                 },
-          child: Text(l10n.authContinueWithoutAccount),
-        ),
-        SizedBox(height: spacing.xs),
-        Text(
-          l10n.authDataStaysOnDevice,
-          key: const ValueKey('auth_guest_device_disclaimer'),
-          style: textStyles.bodySmall.copyWith(
-            color: colors.textSecondary,
+          child: Text(
+            l10n.authContinueWithoutAccount,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
-          textAlign: TextAlign.center,
         ),
+        if (showDisclaimer) ...[
+          SizedBox(height: spacing.xs),
+          Text(
+            l10n.authDataStaysOnDevice,
+            key: const ValueKey('auth_guest_device_disclaimer'),
+            style: textStyles.bodySmall.copyWith(
+              color: colors.textSecondary,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ] else
+          SizedBox.shrink(
+            child: Opacity(
+              opacity: 0,
+              child: Text(
+                l10n.authDataStaysOnDevice,
+                key: const ValueKey('auth_guest_device_disclaimer'),
+              ),
+            ),
+          ),
       ],
     );
   }

@@ -58,16 +58,27 @@ class AuthModeToggleFooter extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: tokens.spacing.xs,
       children: [
-        Text(promptText, style: textStyles.bodySmall),
+        Text(
+          promptText,
+          style: textStyles.bodySmall.copyWith(
+            color: colors.textSecondary,
+          ),
+        ),
         TextButton(
           key: const ValueKey('auth_mode_toggle_button'),
           style: TextButton.styleFrom(
-            foregroundColor: colors.goldAccent,
+            foregroundColor: colors.accentSecondary,
             padding: tokens.spacing.insetsHorizontalSm,
             shape: RoundedRectangleBorder(borderRadius: radii.buttonRadius),
           ),
           onPressed: isDisabled ? null : () => onSwitchMode(targetMode),
-          child: Text(actionText),
+          child: Text(
+            actionText,
+            style: textStyles.bodySmall.copyWith(
+              color: colors.accentSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ],
     );

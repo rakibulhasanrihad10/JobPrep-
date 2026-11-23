@@ -21,6 +21,11 @@ class AppColorsToken {
     required this.danger,
     this.info = const Color(0xFF38BDF8),
     this.accentSecondary = const Color(0xFFA78BFA),
+    this.authGradientStart = const Color(0xFF8B5CF6),
+    this.authGradientEnd = const Color(0xFF38BDF8),
+    this.authCardGlow = const Color(0x3338BDF8),
+    this.authOrbBlue = const Color(0xFF1D4ED8),
+    this.authOrbPurple = const Color(0xFF7C3AED),
   });
 
   /// Dark mode palette (deep navy & refined gold).
@@ -63,6 +68,11 @@ class AppColorsToken {
       danger: Color(0xFFDC2626),
       info: Color(0xFF0284C7),
       accentSecondary: Color(0xFF7C3AED),
+      authGradientStart: Color(0xFF6366F1),
+      authGradientEnd: Color(0xFF0284C7),
+      authCardGlow: Color(0x1A0284C7),
+      authOrbBlue: Color(0xFFBFDBFE),
+      authOrbPurple: Color(0xFFDDD6FE),
     );
   }
 
@@ -114,6 +124,21 @@ class AppColorsToken {
   /// Secondary violet accent color (distinct from gold, blue, green, red).
   final Color accentSecondary;
 
+  /// Vibrant violet gradient start color for auth primary action.
+  final Color authGradientStart;
+
+  /// Vibrant cyan gradient end color for auth primary action.
+  final Color authGradientEnd;
+
+  /// Soft neon ambient glow color for the auth glass card.
+  final Color authCardGlow;
+
+  /// Celestial deep blue backdrop orb color.
+  final Color authOrbBlue;
+
+  /// Celestial violet/purple backdrop orb color.
+  final Color authOrbPurple;
+
   /// Linearly interpolates with another [AppColorsToken].
   AppColorsToken lerp(AppColorsToken? other, double t) {
     if (other == null) return this;
@@ -135,6 +160,12 @@ class AppColorsToken {
       danger: Color.lerp(danger, other.danger, t)!,
       info: Color.lerp(info, other.info, t)!,
       accentSecondary: Color.lerp(accentSecondary, other.accentSecondary, t)!,
+      authGradientStart:
+          Color.lerp(authGradientStart, other.authGradientStart, t)!,
+      authGradientEnd: Color.lerp(authGradientEnd, other.authGradientEnd, t)!,
+      authCardGlow: Color.lerp(authCardGlow, other.authCardGlow, t)!,
+      authOrbBlue: Color.lerp(authOrbBlue, other.authOrbBlue, t)!,
+      authOrbPurple: Color.lerp(authOrbPurple, other.authOrbPurple, t)!,
     );
   }
 }
