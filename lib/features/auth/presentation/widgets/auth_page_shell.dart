@@ -34,7 +34,7 @@ class AuthPageShell extends ConsumerWidget {
     final textStyles = tokens.textStyles;
     final reduceEffects = ref.watch(reduceEffectsProvider);
 
-    final maxCardWidth = spacing.xxxl * 9; // 432 px
+    final maxCardWidth = spacing.xxxl * 10; // 480 px
     const badgeSize = 52.0;
     const badgeHalfHeight = badgeSize / 2;
 
@@ -64,60 +64,63 @@ class AuthPageShell extends ConsumerWidget {
                     clipBehavior: Clip.none,
                     alignment: Alignment.topCenter,
                     children: [
-                      // Main glass card
+                      // Main glass card with smooth entrance animation
                       Padding(
                         padding: const EdgeInsets.only(top: badgeHalfHeight),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: radii.cardRadius,
-                            boxShadow: reduceEffects
-                                ? null
-                                : [
-                                    BoxShadow(
-                                      color: colors.authCardGlow,
-                                      blurRadius: 32,
-                                      spreadRadius: 1,
-                                    ),
-                                  ],
-                          ),
-                          child: GlassCard(
-                            padding: EdgeInsets.fromLTRB(
-                              spacing.xl,
-                              spacing.xxl + spacing.xs,
-                              spacing.xl,
-                              spacing.xl,
+                        child: FadeSlideIn(
+                          duration: const Duration(milliseconds: 450),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: radii.cardRadius,
+                              boxShadow: reduceEffects
+                                  ? null
+                                  : [
+                                      BoxShadow(
+                                        color: colors.authCardGlow,
+                                        blurRadius: 32,
+                                        spreadRadius: 1,
+                                      ),
+                                    ],
                             ),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                FadeSlideIn(
-                                  child: Text(
-                                    title,
-                                    style: textStyles.headlineMedium.copyWith(
-                                      color: colors.textPrimary,
-                                      fontWeight: FontWeight.bold,
+                            child: GlassCard(
+                              padding: EdgeInsets.fromLTRB(
+                                spacing.xl,
+                                spacing.xxl + spacing.xs,
+                                spacing.xl,
+                                spacing.xl,
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  FadeSlideIn(
+                                    child: Text(
+                                      title,
+                                      style: textStyles.headlineMedium.copyWith(
+                                        color: colors.textPrimary,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                      textAlign: TextAlign.center,
                                     ),
-                                    textAlign: TextAlign.center,
                                   ),
-                                ),
-                                SizedBox(height: spacing.xs),
-                                FadeSlideIn(
-                                  index: 1,
-                                  child: Text(
-                                    subtitle,
-                                    style: textStyles.bodyMedium.copyWith(
-                                      color: colors.textSecondary,
+                                  SizedBox(height: spacing.xs),
+                                  FadeSlideIn(
+                                    index: 1,
+                                    child: Text(
+                                      subtitle,
+                                      style: textStyles.bodyMedium.copyWith(
+                                        color: colors.textSecondary,
+                                      ),
+                                      textAlign: TextAlign.center,
                                     ),
-                                    textAlign: TextAlign.center,
                                   ),
-                                ),
-                                SizedBox(height: spacing.xl),
-                                FadeSlideIn(
-                                  index: 2,
-                                  child: child,
-                                ),
-                              ],
+                                  SizedBox(height: spacing.xl),
+                                  FadeSlideIn(
+                                    index: 2,
+                                    child: child,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -125,9 +128,13 @@ class AuthPageShell extends ConsumerWidget {
                       // Top floating illuminated briefcase badge
                       Positioned(
                         top: 0,
-                        child: _AuthBriefcaseBadge(
-                          badgeSize: badgeSize,
-                          reduceEffects: reduceEffects,
+                        child: FadeSlideIn(
+                          delay: const Duration(milliseconds: 100),
+                          duration: const Duration(milliseconds: 400),
+                          child: _AuthBriefcaseBadge(
+                            badgeSize: badgeSize,
+                            reduceEffects: reduceEffects,
+                          ),
                         ),
                       ),
                     ],

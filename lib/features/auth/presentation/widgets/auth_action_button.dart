@@ -16,6 +16,7 @@ class AuthActionButton extends StatelessWidget {
     this.variant = GlassButtonVariant.gradient,
     this.leading,
     this.trailing,
+    this.padding,
   });
 
   /// Button text label.
@@ -38,6 +39,9 @@ class AuthActionButton extends StatelessWidget {
 
   /// Optional trailing widget shown when not loading.
   final Widget? trailing;
+
+  /// Optional custom padding inside the button.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -68,14 +72,17 @@ class AuthActionButton extends StatelessWidget {
     return GlassButton(
       width: double.infinity,
       variant: variant,
+      padding: padding,
       onPressed: effectiveOnPressed,
       leading: effectiveLeading,
       trailing: isLoading ? null : trailing,
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          maxLines: 1,
+        ),
       ),
     );
   }
@@ -89,15 +96,13 @@ class AuthGoogleMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = context.tokens;
-    final size = tokens.spacing.lg + tokens.spacing.xxs;
+    final size = tokens.spacing.xl;
 
     return SizedBox.square(
       dimension: size,
-      child: CustomPaint(
+      child: const CustomPaint(
         painter: _GoogleMarkPainter(
-          primaryColor: tokens.colors.goldAccent,
-          secondaryColor: tokens.colors.textPrimary,
-          strokeWidth: tokens.spacing.xxs,
+          strokeWidth: 3.2,
         ),
       ),
     );
@@ -106,13 +111,9 @@ class AuthGoogleMark extends StatelessWidget {
 
 class _GoogleMarkPainter extends CustomPainter {
   const _GoogleMarkPainter({
-    required this.primaryColor,
-    required this.secondaryColor,
     required this.strokeWidth,
   });
 
-  final Color primaryColor;
-  final Color secondaryColor;
   final double strokeWidth;
 
   @override
@@ -125,9 +126,9 @@ class _GoogleMarkPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round;
+      ..strokeCap = StrokeCap.butt;
 
-    // 4 standard Google brand colors
+    // 4 official Google brand colors with solid bold stroke
     final bluePaint = arcPaint(const Color(0xFF4285F4));
     final greenPaint = arcPaint(const Color(0xFF34A853));
     final yellowPaint = arcPaint(const Color(0xFFFBBC05));
@@ -148,8 +149,6 @@ class _GoogleMarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _GoogleMarkPainter oldDelegate) {
-    return oldDelegate.primaryColor != primaryColor ||
-        oldDelegate.secondaryColor != secondaryColor ||
-        oldDelegate.strokeWidth != strokeWidth;
+    return oldDelegate.strokeWidth != strokeWidth;
   }
 }

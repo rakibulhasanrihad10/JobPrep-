@@ -16,6 +16,7 @@ class GuestLoginButton extends ConsumerWidget {
   const GuestLoginButton({
     required this.isDisabled,
     this.showDisclaimer = true,
+    this.padding,
     super.key,
   });
 
@@ -24,6 +25,9 @@ class GuestLoginButton extends ConsumerWidget {
 
   /// Whether to render the device storage disclaimer text beneath the button.
   final bool showDisclaimer;
+
+  /// Optional custom padding inside the button.
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,6 +44,7 @@ class GuestLoginButton extends ConsumerWidget {
         GlassButton(
           key: const ValueKey('auth_continue_without_account_button'),
           width: double.infinity,
+          padding: padding,
           leading: const Icon(Icons.person_outline_rounded, size: 18),
           onPressed: isDisabled
               ? null
@@ -61,11 +66,13 @@ class GuestLoginButton extends ConsumerWidget {
                     }
                   }
                 },
-          child: Text(
-            l10n.authContinueWithoutAccount,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              l10n.authContinueWithoutAccount,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+            ),
           ),
         ),
         if (showDisclaimer) ...[

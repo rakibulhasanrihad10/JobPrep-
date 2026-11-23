@@ -64,10 +64,15 @@ class AuthSocialSignInRow extends StatelessWidget {
         LayoutBuilder(
           builder: (context, constraints) {
             final isNarrow = constraints.maxWidth < 340;
+            final buttonPadding = EdgeInsets.symmetric(
+              horizontal: spacing.sm,
+              vertical: spacing.md,
+            );
             final googleButton = AuthActionButton(
               key: const ValueKey('auth_google_button'),
               label: l10n.authContinueWithGoogle,
               variant: GlassButtonVariant.standard,
+              padding: buttonPadding,
               leading: const AuthGoogleMark(),
               isLoading: isGoogleLoading,
               isDisabled: isDisabled,
@@ -75,6 +80,7 @@ class AuthSocialSignInRow extends StatelessWidget {
             );
             final guestButton = GuestLoginButton(
               isDisabled: isDisabled,
+              padding: buttonPadding,
               showDisclaimer: false,
             );
 
