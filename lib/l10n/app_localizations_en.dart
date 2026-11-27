@@ -29,10 +29,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get systemTheme => 'System Theme';
 
   @override
-  String get lightTheme => 'Light Theme (Navy & Gold)';
+  String get lightTheme => 'Light Theme (Paper & Forest)';
 
   @override
-  String get darkTheme => 'Dark Theme (Deep Navy & Gold)';
+  String get darkTheme => 'Dark Theme (Graphite & Forest)';
 
   @override
   String get languageSwitcherTitle => 'Language Switcher';
@@ -3584,6 +3584,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todayDoNextTitle => 'Do this next';
+
+  @override
+  String get todayDoNextSubtitle => 'Your highest priority tasks for today';
+
+  @override
+  String get todayTwoDaysSectionTitle => 'Two days';
+
+  @override
+  String get todayTwoDaysSubtitle =>
+      'Your upcoming study tasks for the next 2 days';
+
+  @override
+  String todayUpcomingItemsAvailable(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCount items available',
+      one: '1 item available',
+      zero: 'No items available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayViewAllButton => 'View all';
+
+  @override
+  String get todayPlanCardTitle => 'Today\'s plan';
+
+  @override
+  String get todayGoalEncouragement => 'Keep going! Your goal is within reach.';
+
+  @override
+  String get todayOpenCalendarButton => 'Open calendar';
+
+  @override
+  String get todaySetStudyPlanButton => 'Set study plan';
 
   @override
   String get todayDoNextPriorityDeadline => 'Urgent deadline';

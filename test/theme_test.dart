@@ -45,19 +45,19 @@ void main() {
       expect(radii.buttonRadius, equals(BorderRadius.circular(8)));
     });
 
-    test('AppColorsToken.dark has deep navy background and gold accent', () {
+    test('AppColorsToken.dark has graphite background and forest accent', () {
       final darkColors = AppColorsToken.dark();
-      expect(darkColors.background, equals(const Color(0xFF0A0E1A)));
-      expect(darkColors.goldAccent, equals(const Color(0xFFE5A93C)));
-      expect(darkColors.surface, equals(const Color(0xFF12182B)));
+      expect(darkColors.background, equals(const Color(0xFF161715)));
+      expect(darkColors.goldAccent, equals(const Color(0xFF4ADE80)));
+      expect(darkColors.surface, equals(const Color(0xFF20221E)));
       expect(darkColors.info, equals(const Color(0xFF38BDF8)));
       expect(darkColors.accentSecondary, equals(const Color(0xFFA78BFA)));
     });
 
-    test('AppColorsToken.light has light background and gold accent', () {
+    test('AppColorsToken.light has paper background and forest accent', () {
       final lightColors = AppColorsToken.light();
-      expect(lightColors.background, equals(const Color(0xFFF4F6FB)));
-      expect(lightColors.goldAccent, equals(const Color(0xFFC59128)));
+      expect(lightColors.background, equals(const Color(0xFFF7F8F5)));
+      expect(lightColors.goldAccent, equals(const Color(0xFF15803D)));
       expect(lightColors.surface, equals(const Color(0xFFFFFFFF)));
       expect(lightColors.info, equals(const Color(0xFF0284C7)));
       expect(lightColors.accentSecondary, equals(const Color(0xFF7C3AED)));
@@ -112,7 +112,7 @@ void main() {
       expect(materialApp.themeMode, equals(ThemeMode.light));
 
       expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(find.text('Light Theme (Navy & Gold)'), findsOneWidget);
+      expect(find.text('Light Theme (Paper & Forest)'), findsOneWidget);
     });
 
     testWidgets('App renders in dark mode when saved preference is dark',
@@ -140,7 +140,7 @@ void main() {
       expect(materialApp.themeMode, equals(ThemeMode.dark));
 
       expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(find.text('Dark Theme (Deep Navy & Gold)'), findsOneWidget);
+      expect(find.text('Dark Theme (Graphite & Forest)'), findsOneWidget);
     });
 
     testWidgets('Switching theme mode updates UI and persists to storage',
@@ -168,7 +168,7 @@ void main() {
       );
 
       // Tap dark theme option
-      await tester.tap(find.text('Dark Theme (Deep Navy & Gold)'));
+      await tester.tap(find.text('Dark Theme (Graphite & Forest)'));
       await tester.pumpAndSettle();
 
       expect(
@@ -178,7 +178,7 @@ void main() {
       expect(prefs.getString(kThemeModeStorageKey), equals('dark'));
 
       // Tap light theme option
-      await tester.tap(find.text('Light Theme (Navy & Gold)'));
+      await tester.tap(find.text('Light Theme (Paper & Forest)'));
       await tester.pumpAndSettle();
 
       expect(

@@ -29,10 +29,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get systemTheme => 'সিস্টেম থিম';
 
   @override
-  String get lightTheme => 'লাইট থিম (নেভি ও গোল্ড)';
+  String get lightTheme => 'লাইট থিম (পেপার ও ফরেস্ট)';
 
   @override
-  String get darkTheme => 'ডার্ক থিম (ডিপ নেভি ও গোল্ড)';
+  String get darkTheme => 'ডার্ক থিম (গ্রাফাইট ও ফরেস্ট)';
 
   @override
   String get languageSwitcherTitle => 'ভাষা পরিবর্তন';
@@ -3576,6 +3576,43 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get todayDoNextTitle => 'এখনই করুন';
+
+  @override
+  String get todayDoNextSubtitle => 'আজকের জন্য আপনার সর্বোচ্চ অগ্রাধিকার কাজ';
+
+  @override
+  String get todayTwoDaysSectionTitle => 'আগামী ২ দিন';
+
+  @override
+  String get todayTwoDaysSubtitle =>
+      'পরবর্তী ২ দিনের জন্য আপনার আসন্ন পড়াশোনার কাজ';
+
+  @override
+  String todayUpcomingItemsAvailable(int count, String formattedCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formattedCountটি কাজ রয়েছে',
+      zero: 'কোনো কাজ নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayViewAllButton => 'সব দেখুন';
+
+  @override
+  String get todayPlanCardTitle => 'আজকের পরিকল্পনা';
+
+  @override
+  String get todayGoalEncouragement =>
+      'চালিয়ে যান! আপনার লক্ষ্য হাতের নাগালেই।';
+
+  @override
+  String get todayOpenCalendarButton => 'ক্যালেন্ডার খুলুন';
+
+  @override
+  String get todaySetStudyPlanButton => 'স্টাডি প্ল্যান সেট করুন';
 
   @override
   String get todayDoNextPriorityDeadline => 'জরুরি শেষ তারিখ';
