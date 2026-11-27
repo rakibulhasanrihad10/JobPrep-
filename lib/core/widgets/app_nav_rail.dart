@@ -11,7 +11,6 @@ import 'package:job_prep/core/widgets/app_nav_badge.dart';
 import 'package:job_prep/core/widgets/app_nav_item.dart';
 import 'package:job_prep/core/widgets/glass_button.dart';
 import 'package:job_prep/core/widgets/theme_toggle_button.dart';
-import 'package:job_prep/features/migration/presentation/widgets/guest_mode_shell_badge.dart';
 import 'package:job_prep/features/notifications/presentation/widgets/notifications_bell_button.dart';
 
 /// Glassmorphic navigation rail for medium / tablet viewports (600 - 1024 px).
@@ -83,33 +82,26 @@ class AppNavRail extends ConsumerWidget {
                 ),
               ),
             ),
+            // Category 1: Brand, Expand & Primary Action
             if (onExpand != null) ...[
-              SizedBox(height: spacing.sm),
+              SizedBox(height: spacing.xs),
               Tooltip(
                 message: l10n.navExpandSidebar,
                 child: Semantics(
                   button: true,
                   label: l10n.navExpandSidebar,
-                  child: Material(
-                    color: effectiveFill,
+                  child: InkWell(
+                    key: const ValueKey('shell-sidebar-expand-btn'),
                     borderRadius: tokens.radii.buttonRadius,
-                    child: InkWell(
-                      key: const ValueKey('shell-sidebar-expand-btn'),
-                      borderRadius: tokens.radii.buttonRadius,
-                      onTap: onExpand,
-                      child: Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          borderRadius: tokens.radii.buttonRadius,
-                          border: Border.all(color: colors.glassBorder),
-                        ),
-                        child: Center(
-                          child: Icon(
-                            Icons.keyboard_double_arrow_right_rounded,
-                            size: 18,
-                            color: colors.textSecondary,
-                          ),
+                    onTap: onExpand,
+                    child: SizedBox(
+                      width: 36,
+                      height: 28,
+                      child: Center(
+                        child: Icon(
+                          Icons.keyboard_double_arrow_right_rounded,
+                          size: 18,
+                          color: colors.textSecondary,
                         ),
                       ),
                     ),
@@ -118,7 +110,7 @@ class AppNavRail extends ConsumerWidget {
               ),
             ],
             if (onQuickCapture != null) ...[
-              SizedBox(height: spacing.md),
+              SizedBox(height: spacing.sm),
               Tooltip(
                 message: l10n.quickCaptureShortcutTooltip(
                   l10n.navShortcutBadge('Q'),
@@ -136,12 +128,15 @@ class AppNavRail extends ConsumerWidget {
                 ),
               ),
             ],
+            SizedBox(height: spacing.md),
+            Divider(
+              height: 1,
+              indent: spacing.md,
+              endIndent: spacing.md,
+              color: colors.glassBorder,
+            ),
             SizedBox(height: spacing.sm),
-            const NotificationsBellButton(),
-            SizedBox(height: spacing.xs),
-            const ThemeToggleButton(),
-            SizedBox(height: spacing.lg),
-            // Navigation destination items
+            // Category 2: Navigation destination items
             Expanded(
               child: ListView(
                 padding: EdgeInsets.symmetric(horizontal: spacing.xs),
@@ -158,10 +153,18 @@ class AppNavRail extends ConsumerWidget {
                 }).toList(),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.symmetric(vertical: spacing.md),
-              child: const GuestModeShellBadge(layout: GuestBadgeLayout.icon),
+            // Category 3: Utilities (Notifications & Theme)
+            Divider(
+              height: 1,
+              indent: spacing.md,
+              endIndent: spacing.md,
+              color: colors.glassBorder,
             ),
+            SizedBox(height: spacing.sm),
+            const NotificationsBellButton(),
+            SizedBox(height: spacing.xs),
+            const ThemeToggleButton(),
+            SizedBox(height: spacing.md),
           ],
         ),
       ),
