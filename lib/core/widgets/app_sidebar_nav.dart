@@ -8,6 +8,7 @@ import 'package:job_prep/core/widgets/app_nav_badge.dart';
 import 'package:job_prep/core/widgets/app_nav_item.dart';
 import 'package:job_prep/core/widgets/glass_button.dart';
 import 'package:job_prep/core/widgets/glass_sidebar.dart';
+import 'package:job_prep/features/migration/presentation/widgets/guest_mode_shell_badge.dart';
 import 'package:job_prep/features/notifications/presentation/widgets/notifications_bell_button.dart';
 
 /// Permanent glass sidebar navigation for expanded / desktop viewports (> 1024 px).
@@ -106,6 +107,7 @@ class AppSidebarNav extends StatelessWidget {
           ],
         ],
       ),
+      footer: const GuestModeShellBadge(),
       children: AppNavItem.values.map((item) {
         return Padding(
           padding: EdgeInsets.only(bottom: spacing.xs),

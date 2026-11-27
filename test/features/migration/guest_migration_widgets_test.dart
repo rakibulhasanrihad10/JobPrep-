@@ -12,6 +12,7 @@ import 'package:job_prep/features/migration/presentation/providers/guest_migrati
 import 'package:job_prep/features/migration/presentation/widgets/guest_migration_choice_dialog.dart';
 import 'package:job_prep/features/migration/presentation/widgets/guest_migration_complete_dialog.dart';
 import 'package:job_prep/features/migration/presentation/widgets/guest_migration_progress_dialog.dart';
+import 'package:job_prep/features/migration/presentation/widgets/guest_mode_shell_badge.dart';
 import 'package:job_prep/features/migration/presentation/widgets/guest_upgrade_banner.dart';
 import 'package:job_prep/features/settings/presentation/providers/data_export_providers.dart';
 import 'package:job_prep/l10n/app_localizations.dart';
@@ -272,6 +273,76 @@ void main() {
       await tester
           .tap(find.byKey(const ValueKey('migration-complete-finish-btn')));
       expect(eraseResult, isFalse);
+    });
+  });
+
+  group('GuestModeShellBadge Widget Tests', () {
+    testWidgets('renders sidebar badge in guest mode and opens dialog on tap',
+        (tester) async {
+      await tester.pumpWidget(
+        createTestWidget(
+          child: const SizedBox(
+            width: 260,
+            child: GuestModeShellBadge(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final badgeFinder =
+          find.byKey(const ValueKey('shell-guest-upgrade-badge'));
+      expect(badgeFinder, findsOneWidget);
+
+      await tester.tap(badgeFinder);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('guest-upgrade-dialog')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('guest-upgrade-dialog-cta-btn')),
+        findsOneWidget,
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey('guest-upgrade-dialog-close-btn')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('guest-upgrade-dialog')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('renders compact icon badge in guest mode', (tester) async {
+      await tester.pumpWidget(
+        createTestWidget(
+          child: const GuestModeShellBadge(layout: GuestBadgeLayout.icon),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('shell-guest-upgrade-badge')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('hides shell badge in signedIn mode', (tester) async {
+      await tester.pumpWidget(
+        createTestWidget(
+          child: const GuestModeShellBadge(layout: GuestBadgeLayout.icon),
+          appMode: AppMode.signedIn,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const ValueKey('shell-guest-upgrade-badge')),
+        findsNothing,
+      );
     });
   });
 }

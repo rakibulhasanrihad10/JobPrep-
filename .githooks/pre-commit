@@ -37,7 +37,11 @@ fi
 # 2. Strict Analyzer Check
 echo "🔍 [2/5] Running strict static analyzer..."
 if [ -n "$STAGED_CODE" ]; then
-  dart analyze --fatal-warnings --fatal-infos
+  if [ ${#DART_FILES[@]} -gt 0 ]; then
+    dart analyze --fatal-warnings --fatal-infos "${DART_FILES[@]}"
+  else
+    dart analyze --fatal-warnings --fatal-infos
+  fi
   if [ $? -ne 0 ]; then
     echo "❌ Dart analysis failed with warnings or errors!" >&2
     exit 1
