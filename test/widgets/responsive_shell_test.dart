@@ -366,5 +366,29 @@ void main() {
         expect(secondBrightness, isNot(equals(firstBrightness)));
       },
     );
+
+    testWidgets(
+      'Desktop sidebar collapses into AppNavRail and expands back',
+      (tester) async {
+        await pumpApp(tester);
+
+        expect(find.byType(AppSidebarNav), findsOneWidget);
+        expect(find.byType(AppNavRail), findsNothing);
+
+        await tester
+            .tap(find.byKey(const ValueKey('shell-sidebar-collapse-btn')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AppSidebarNav), findsNothing);
+        expect(find.byType(AppNavRail), findsOneWidget);
+
+        await tester
+            .tap(find.byKey(const ValueKey('shell-sidebar-expand-btn')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AppSidebarNav), findsOneWidget);
+        expect(find.byType(AppNavRail), findsNothing);
+      },
+    );
   });
 }

@@ -22,6 +22,7 @@ class AppSidebarNav extends StatelessWidget {
     this.width = 260.0,
     this.inboxCount = 0,
     this.onQuickCapture,
+    this.onCollapse,
   });
 
   /// Currently selected navigation destination.
@@ -38,6 +39,9 @@ class AppSidebarNav extends StatelessWidget {
 
   /// Optional callback opening the Quick Capture dialog.
   final VoidCallback? onQuickCapture;
+
+  /// Optional callback collapsing the desktop sidebar into a compact rail.
+  final VoidCallback? onCollapse;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +78,7 @@ class AppSidebarNav extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.appTitle,
-                  style: textStyles.titleLarge.copyWith(
+                  style: textStyles.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
                   ),
@@ -86,6 +90,30 @@ class AppSidebarNav extends StatelessWidget {
               const ThemeToggleButton(),
               SizedBox(width: spacing.xs),
               const NotificationsBellButton(),
+              if (onCollapse != null) ...[
+                SizedBox(width: spacing.xs),
+                Tooltip(
+                  message: l10n.navCollapseSidebar,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.navCollapseSidebar,
+                    child: InkWell(
+                      key: const ValueKey('shell-sidebar-collapse-btn'),
+                      borderRadius: tokens.radii.buttonRadius,
+                      onTap: onCollapse,
+                      child: SizedBox(
+                        width: 28,
+                        height: 36,
+                        child: Icon(
+                          Icons.keyboard_double_arrow_left_rounded,
+                          size: 18,
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           if (onQuickCapture != null) ...[

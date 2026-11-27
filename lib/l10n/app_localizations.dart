@@ -8589,6 +8589,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Topics Completed'**
   String get weeklyReviewTopicsCompletedTitle;
+
+  /// Tooltip and semantics label for collapsing desktop sidebar
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get navCollapseSidebar;
+
+  /// Tooltip and semantics label for expanding collapsed desktop sidebar
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get navExpandSidebar;
 }
 
 class _AppLocalizationsDelegate

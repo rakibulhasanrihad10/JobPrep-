@@ -23,6 +23,7 @@ class AppNavRail extends ConsumerWidget {
     super.key,
     this.inboxCount = 0,
     this.onQuickCapture,
+    this.onExpand,
   });
 
   /// Currently selected navigation destination.
@@ -36,6 +37,9 @@ class AppNavRail extends ConsumerWidget {
 
   /// Optional callback opening the Quick Capture dialog.
   final VoidCallback? onQuickCapture;
+
+  /// Optional callback expanding the desktop sidebar from the rail.
+  final VoidCallback? onExpand;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,6 +83,40 @@ class AppNavRail extends ConsumerWidget {
                 ),
               ),
             ),
+            if (onExpand != null) ...[
+              SizedBox(height: spacing.sm),
+              Tooltip(
+                message: l10n.navExpandSidebar,
+                child: Semantics(
+                  button: true,
+                  label: l10n.navExpandSidebar,
+                  child: Material(
+                    color: effectiveFill,
+                    borderRadius: tokens.radii.buttonRadius,
+                    child: InkWell(
+                      key: const ValueKey('shell-sidebar-expand-btn'),
+                      borderRadius: tokens.radii.buttonRadius,
+                      onTap: onExpand,
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          borderRadius: tokens.radii.buttonRadius,
+                          border: Border.all(color: colors.glassBorder),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.keyboard_double_arrow_right_rounded,
+                            size: 18,
+                            color: colors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
             if (onQuickCapture != null) ...[
               SizedBox(height: spacing.md),
               Tooltip(

@@ -1411,5 +1411,7 @@
   "studyPlanBasisReadingUnits": "পড়ার একক",
   "studyPlanBasisSyllabusTopics": "সিলেবাসের বিষয়",
   "prepAnalyticsWeeklyTopicsTitle": "সাপ্তাহিক সম্পন্ন বিষয়",
-  "weeklyReviewTopicsCompletedTitle": "সম্পন্ন বিষয়"
+  "weeklyReviewTopicsCompletedTitle": "সম্পন্ন বিষয়",
+  "navCollapseSidebar": "সাইডবার ছোট করুন",
+  "navExpandSidebar": "সাইডবার বড় করুন"
 }

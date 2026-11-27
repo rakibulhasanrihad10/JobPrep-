@@ -5187,4 +5187,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get weeklyReviewTopicsCompletedTitle => 'সম্পন্ন বিষয়';
+
+  @override
+  String get navCollapseSidebar => 'সাইডবার ছোট করুন';
+
+  @override
+  String get navExpandSidebar => 'সাইডবার বড় করুন';
 }

@@ -5201,4 +5201,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weeklyReviewTopicsCompletedTitle => 'Topics Completed';
+
+  @override
+  String get navCollapseSidebar => 'Collapse sidebar';
+
+  @override
+  String get navExpandSidebar => 'Expand sidebar';
 }
