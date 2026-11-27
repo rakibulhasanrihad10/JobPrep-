@@ -341,5 +341,30 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'One-tap ThemeToggleButton switches between light and dark mode',
+      (tester) async {
+        await pumpApp(tester);
+
+        final toggleFinder =
+            find.byKey(const ValueKey('shell-theme-toggle-btn'));
+        expect(toggleFinder, findsOneWidget);
+
+        await tester.tap(toggleFinder);
+        await tester.pumpAndSettle();
+
+        final firstBrightness =
+            Theme.of(tester.element(toggleFinder)).brightness;
+
+        await tester.tap(toggleFinder);
+        await tester.pumpAndSettle();
+
+        final secondBrightness =
+            Theme.of(tester.element(toggleFinder)).brightness;
+
+        expect(secondBrightness, isNot(equals(firstBrightness)));
+      },
+    );
   });
 }
