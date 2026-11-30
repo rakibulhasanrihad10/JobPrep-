@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Git pre-commit hook for JobPrep
-# Runs format check, static analyzer, fast tests, and secrets scan.
+# Runs fast, scoped quality gates on staged changes:
+# format check, static analyzer, hardcoded strings check, fast targeted tests, and secrets scan.
+# Set FULL_PRECOMMIT_TESTS=1 to run the entire test suite locally (also runs in CI).
 
 set -e
 
@@ -8,41 +10,117 @@ echo "=========================================="
 echo "🛡️  Running JobPrep Pre-commit Quality Gates"
 echo "=========================================="
 
-# 1. Format Check
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR || true)
+STAGED_DART=$(echo "$STAGED_FILES" | grep -E '\.dart$' || true)
+STAGED_CODE=$(echo "$STAGED_FILES" | grep -E '\.(dart|arb|yaml)$' || true)
+
+# 1. Format Check (scoped to staged Dart files)
 echo "🔍 [1/5] Checking code formatting..."
-dart format --output=none --set-exit-if-changed .
-if [ $? -ne 0 ]; then
-  echo "❌ Code formatting check failed! Run 'dart format .' to fix formatting." >&2
-  exit 1
+if [ -n "$STAGED_DART" ]; then
+  DART_FILES=()
+  while IFS= read -r file; do
+    [ -f "$file" ] && DART_FILES+=("$file")
+  done <<< "$STAGED_DART"
+
+  if [ ${#DART_FILES[@]} -gt 0 ]; then
+    dart format --output=none --set-exit-if-changed "${DART_FILES[@]}"
+    if [ $? -ne 0 ]; then
+      echo "❌ Code formatting check failed! Run 'dart format .' to fix formatting." >&2
+      exit 1
+    fi
+  fi
+  echo "✅ Code formatting check passed (${#DART_FILES[@]} staged Dart file(s))."
+else
+  echo "⏭️  No staged Dart files; skipping format check."
 fi
-echo "✅ Code formatting check passed."
 
 # 2. Strict Analyzer Check
 echo "🔍 [2/5] Running strict static analyzer..."
-dart analyze --fatal-warnings --fatal-infos
-if [ $? -ne 0 ]; then
-  echo "❌ Dart analysis failed with warnings or errors!" >&2
-  exit 1
+if [ -n "$STAGED_CODE" ]; then
+  if [ ${#DART_FILES[@]} -gt 0 ]; then
+    dart analyze --fatal-warnings --fatal-infos "${DART_FILES[@]}"
+  else
+    dart analyze --fatal-warnings --fatal-infos
+  fi
+  if [ $? -ne 0 ]; then
+    echo "❌ Dart analysis failed with warnings or errors!" >&2
+    exit 1
+  fi
+  echo "✅ Static analysis passed with 0 warnings and 0 errors."
+else
+  echo "⏭️  No staged Dart/ARB/YAML files; skipping static analyzer."
 fi
-echo "✅ Static analysis passed with 0 warnings and 0 errors."
 
 # 3. Hardcoded User-Facing Strings Check
 echo "🔍 [3/5] Checking for hardcoded user-facing strings in widgets..."
-dart run scripts/check_hardcoded_strings.dart
-if [ $? -ne 0 ]; then
-  echo "❌ Hardcoded strings check failed! Use ARB localizations instead." >&2
-  exit 1
+if echo "$STAGED_DART" | grep -qE '^lib/(features|shared)/'; then
+  dart run scripts/check_hardcoded_strings.dart
+  if [ $? -ne 0 ]; then
+    echo "❌ Hardcoded strings check failed! Use ARB localizations instead." >&2
+    exit 1
+  fi
+  echo "✅ Hardcoded strings check passed."
+else
+  echo "⏭️  No staged UI files in lib/features or lib/shared; skipping hardcoded strings check."
 fi
-echo "✅ Hardcoded strings check passed."
 
-# 4. Fast Tests
+# 4. Fast Tests (targeted to staged changes; full suite + goldens run in CI)
 echo "🔍 [4/5] Running fast test suite..."
-flutter test
-if [ $? -ne 0 ]; then
-  echo "❌ Automated test suite failed!" >&2
-  exit 1
+if [ "${FULL_PRECOMMIT_TESTS:-0}" = "1" ]; then
+  flutter test
+elif [ -z "$STAGED_CODE" ]; then
+  echo "⏭️  No staged Dart/ARB/YAML files; skipping fast tests."
+else
+  TEST_TARGETS=()
+  add_target() {
+    local target="$1"
+    [ -e "$target" ] || return 0
+    for existing in "${TEST_TARGETS[@]}"; do
+      [ "$existing" = "$target" ] && return 0
+    done
+    TEST_TARGETS+=("$target")
+  }
+
+  while IFS= read -r file; do
+    [ -z "$file" ] && continue
+    case "$file" in
+      test/*_test.dart)
+        add_target "$file"
+        ;;
+      lib/features/*|test/features/*)
+        feature=$(echo "$file" | sed -E 's#^(lib|test)/features/([^/]+)/.*#\2#')
+        add_target "test/features/$feature"
+        ;;
+      lib/core/theme/*)
+        add_target "test/theme_test.dart"
+        ;;
+      lib/core/*)
+        add_target "test/core"
+        ;;
+      lib/shared/*)
+        add_target "test/widgets"
+        ;;
+      lib/l10n/*)
+        add_target "test/localization_test.dart"
+        ;;
+      pubspec.yaml|analysis_options.yaml)
+        add_target "test/quality_gates_test.dart"
+        ;;
+    esac
+  done <<< "$STAGED_CODE"
+
+  if [ ${#TEST_TARGETS[@]} -eq 0 ]; then
+    add_target "test/quality_gates_test.dart"
+  fi
+
+  echo "   Targets: ${TEST_TARGETS[*]}"
+  flutter test "${TEST_TARGETS[@]}"
+  if [ $? -ne 0 ]; then
+    echo "❌ Fast test suite failed!" >&2
+    exit 1
+  fi
+  echo "✅ Fast test suite passed."
 fi
-echo "✅ Fast test suite passed."
 
 # 5. Secrets Scan (gitleaks)
 echo "🔍 [5/5] Scanning staged changes for secrets..."

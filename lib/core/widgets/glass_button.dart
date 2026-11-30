@@ -10,6 +10,9 @@ enum GlassButtonVariant {
 
   /// Gold accent highlighted glass button for primary actions.
   primary,
+
+  /// Vibrant violet-to-cyan gradient button for primary authentication actions.
+  gradient,
 }
 
 /// Reusable rectangular glassmorphic button with an 8 px radius.
@@ -74,31 +77,59 @@ class _GlassButtonState extends ConsumerState<GlassButton> {
     final reduceEffects = ref.watch(reduceEffectsProvider);
 
     final isPrimary = widget.variant == GlassButtonVariant.primary;
+    final isGradient = widget.variant == GlassButtonVariant.gradient;
     final isHighlighted = (_isHovered || _isFocused) && _isEnabled;
 
     // Fill color computation
-    final Color fillColor;
-    if (!_isEnabled) {
-      fillColor = reduceEffects
-          ? colors.glassFillSolid.withValues(alpha: 0.5)
-          : colors.glassFill.withValues(alpha: 0.5);
-    } else if (isPrimary) {
-      fillColor = isHighlighted
-          ? colors.goldAccent
-          : colors.goldAccent.withValues(alpha: 0.85);
-    } else if (reduceEffects) {
-      fillColor =
-          isHighlighted ? colors.surfaceElevated : colors.glassFillSolid;
+    final Color? fillColor;
+    final Gradient? gradient;
+    final List<BoxShadow>? shadows;
+
+    if (isGradient && _isEnabled && !reduceEffects) {
+      fillColor = null;
+      gradient = LinearGradient(
+        colors: [colors.authGradientStart, colors.authGradientEnd],
+      );
+      shadows = [
+        BoxShadow(
+          color: colors.authGradientStart.withValues(
+            alpha: isHighlighted ? 0.55 : 0.4,
+          ),
+          blurRadius: isHighlighted ? 20 : 14,
+          offset: const Offset(0, 4),
+        ),
+      ];
+    } else if (isGradient && _isEnabled && reduceEffects) {
+      fillColor = colors.accentSecondary;
+      gradient = null;
+      shadows = null;
     } else {
-      fillColor = isHighlighted
-          ? colors.glassFill.withValues(alpha: 0.18)
-          : colors.glassFill;
+      gradient = null;
+      shadows = null;
+      if (!_isEnabled) {
+        fillColor = reduceEffects
+            ? colors.glassFillSolid.withValues(alpha: 0.5)
+            : colors.glassFill.withValues(alpha: 0.5);
+      } else if (isPrimary) {
+        fillColor = isHighlighted
+            ? colors.goldAccent
+            : colors.goldAccent.withValues(alpha: 0.85);
+      } else if (reduceEffects) {
+        fillColor =
+            isHighlighted ? colors.surfaceElevated : colors.glassFillSolid;
+      } else {
+        fillColor = isHighlighted
+            ? colors.glassFill.withValues(alpha: 0.18)
+            : colors.glassFill;
+      }
     }
 
     // Border color computation
     final Color borderColor;
     if (!_isEnabled) {
       borderColor = colors.glassBorder.withValues(alpha: 0.3);
+    } else if (isGradient) {
+      borderColor = colors.authGradientEnd.withValues(alpha: 0.35);
     } else if (isPrimary) {
       borderColor = colors.goldAccent;
     } else if (isHighlighted) {
@@ -111,6 +142,8 @@ class _GlassButtonState extends ConsumerState<GlassButton> {
     final Color textColor;
     if (!_isEnabled) {
       textColor = colors.textMuted;
+    } else if (isGradient) {
+      textColor = Colors.white;
     } else if (isPrimary) {
       textColor = colors.background;
     } else {
@@ -123,7 +156,7 @@ class _GlassButtonState extends ConsumerState<GlassButton> {
       vertical: spacing.md,
     );
 
-    Widget content = IconTheme(
+    final Widget content = IconTheme(
       data: IconThemeData(
         color: textColor,
         size: 18,
@@ -151,13 +184,15 @@ class _GlassButtonState extends ConsumerState<GlassButton> {
       ),
     );
 
-    content = AnimatedContainer(
+    Widget body = AnimatedContainer(
       duration: reduceEffects ? Duration.zero : durations.fast,
       width: widget.width,
       height: widget.height,
       padding: widget.padding ?? defaultPadding,
       decoration: BoxDecoration(
         color: fillColor,
+        gradient: gradient,
+        boxShadow: shadows,
         borderRadius: buttonRadius,
         border: Border.all(
           color: borderColor,
@@ -167,21 +202,18 @@ class _GlassButtonState extends ConsumerState<GlassButton> {
     );
 
     if (_isEnabled) {
-      content = Material(
+      body = Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: widget.onPressed,
           onHover: (hovered) => setState(() => _isHovered = hovered),
           onFocusChange: (focused) => setState(() => _isFocused = focused),
           borderRadius: buttonRadius,
-          child: content,
+          child: body,
         ),
       );
     }
 
-    return ClipRRect(
-      borderRadius: buttonRadius,
-      child: content,
-    );
+    return body;
   }
 }

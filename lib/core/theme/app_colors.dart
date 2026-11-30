@@ -21,48 +21,58 @@ class AppColorsToken {
     required this.danger,
     this.info = const Color(0xFF38BDF8),
     this.accentSecondary = const Color(0xFFA78BFA),
+    this.authGradientStart = const Color(0xFF8B5CF6),
+    this.authGradientEnd = const Color(0xFF38BDF8),
+    this.authCardGlow = const Color(0x3338BDF8),
+    this.authOrbBlue = const Color(0xFF1D4ED8),
+    this.authOrbPurple = const Color(0xFF7C3AED),
   });
 
-  /// Dark mode palette (deep navy & refined gold).
+  /// Dark mode palette (warm graphite & fresh forest green).
   factory AppColorsToken.dark() {
     return const AppColorsToken(
-      background: Color(0xFF0A0E1A),
-      surface: Color(0xFF12182B),
-      surfaceElevated: Color(0xFF1B243D),
+      background: Color(0xFF161715),
+      surface: Color(0xFF20221E),
+      surfaceElevated: Color(0xFF2A2D28),
       glassFill: Color(0x14FFFFFF), // White fill at 8% opacity (6-10% range)
       // Solid translucent fill for reduce effects:
-      glassFillSolid: Color(0xFF141A2E),
+      glassFillSolid: Color(0xFF20221E),
       glassBorder: Color(0x26FFFFFF), // 1px border at ~15% opacity
-      goldAccent: Color(0xFFE5A93C),
-      goldAccentSubtle: Color(0x26E5A93C),
-      textPrimary: Color(0xFFF1F5F9),
-      textSecondary: Color(0xFF94A3B8),
-      textMuted: Color(0xFF64748B),
+      goldAccent: Color(0xFF4ADE80),
+      goldAccentSubtle: Color(0x264ADE80),
+      textPrimary: Color(0xFFF4F5F3),
+      textSecondary: Color(0xFFA1A19A),
+      textMuted: Color(0xFF6E716A),
       success: Color(0xFF10B981),
       warning: Color(0xFFF59E0B),
       danger: Color(0xFFEF4444),
     );
   }
 
-  /// Light mode palette (clean light navy & accessible gold).
+  /// Light mode palette (warm paper & deep forest green).
   factory AppColorsToken.light() {
     return const AppColorsToken(
-      background: Color(0xFFF4F6FB),
+      background: Color(0xFFF7F8F5),
       surface: Color(0xFFFFFFFF),
-      surfaceElevated: Color(0xFFF8FAFC),
+      surfaceElevated: Color(0xFFEFF2EC),
       glassFill: Color(0xB3FFFFFF), // Translucent clean white fill
       glassFillSolid: Color(0xFFFFFFFF), // Solid clean fill for reduce effects
-      glassBorder: Color(0x260F172A), // 1px border at ~15% opacity
-      goldAccent: Color(0xFFC59128),
-      goldAccentSubtle: Color(0x1FC59128),
-      textPrimary: Color(0xFF0F172A),
-      textSecondary: Color(0xFF475569),
-      textMuted: Color(0xFF94A3B8),
+      glassBorder: Color(0x26141715), // 1px border at ~15% opacity
+      goldAccent: Color(0xFF15803D),
+      goldAccentSubtle: Color(0x1F15803D),
+      textPrimary: Color(0xFF141715),
+      textSecondary: Color(0xFF525650),
+      textMuted: Color(0xFF8C9188),
       success: Color(0xFF059669),
       warning: Color(0xFFD97706),
       danger: Color(0xFFDC2626),
       info: Color(0xFF0284C7),
       accentSecondary: Color(0xFF7C3AED),
+      authGradientStart: Color(0xFF6366F1),
+      authGradientEnd: Color(0xFF0284C7),
+      authCardGlow: Color(0x1A0284C7),
+      authOrbBlue: Color(0xFFBFDBFE),
+      authOrbPurple: Color(0xFFDDD6FE),
     );
   }
 
@@ -114,6 +124,21 @@ class AppColorsToken {
   /// Secondary violet accent color (distinct from gold, blue, green, red).
   final Color accentSecondary;
 
+  /// Vibrant violet gradient start color for auth primary action.
+  final Color authGradientStart;
+
+  /// Vibrant cyan gradient end color for auth primary action.
+  final Color authGradientEnd;
+
+  /// Soft neon ambient glow color for the auth glass card.
+  final Color authCardGlow;
+
+  /// Celestial deep blue backdrop orb color.
+  final Color authOrbBlue;
+
+  /// Celestial violet/purple backdrop orb color.
+  final Color authOrbPurple;
+
   /// Linearly interpolates with another [AppColorsToken].
   AppColorsToken lerp(AppColorsToken? other, double t) {
     if (other == null) return this;
@@ -135,6 +160,12 @@ class AppColorsToken {
       danger: Color.lerp(danger, other.danger, t)!,
       info: Color.lerp(info, other.info, t)!,
       accentSecondary: Color.lerp(accentSecondary, other.accentSecondary, t)!,
+      authGradientStart:
+          Color.lerp(authGradientStart, other.authGradientStart, t)!,
+      authGradientEnd: Color.lerp(authGradientEnd, other.authGradientEnd, t)!,
+      authCardGlow: Color.lerp(authCardGlow, other.authCardGlow, t)!,
+      authOrbBlue: Color.lerp(authOrbBlue, other.authOrbBlue, t)!,
+      authOrbPurple: Color.lerp(authOrbPurple, other.authOrbPurple, t)!,
     );
   }
 }

@@ -341,5 +341,54 @@ void main() {
         }
       },
     );
+
+    testWidgets(
+      'One-tap ThemeToggleButton switches between light and dark mode',
+      (tester) async {
+        await pumpApp(tester);
+
+        final toggleFinder =
+            find.byKey(const ValueKey('shell-theme-toggle-btn'));
+        expect(toggleFinder, findsOneWidget);
+
+        await tester.tap(toggleFinder);
+        await tester.pumpAndSettle();
+
+        final firstBrightness =
+            Theme.of(tester.element(toggleFinder)).brightness;
+
+        await tester.tap(toggleFinder);
+        await tester.pumpAndSettle();
+
+        final secondBrightness =
+            Theme.of(tester.element(toggleFinder)).brightness;
+
+        expect(secondBrightness, isNot(equals(firstBrightness)));
+      },
+    );
+
+    testWidgets(
+      'Desktop sidebar collapses into AppNavRail and expands back',
+      (tester) async {
+        await pumpApp(tester);
+
+        expect(find.byType(AppSidebarNav), findsOneWidget);
+        expect(find.byType(AppNavRail), findsNothing);
+
+        await tester
+            .tap(find.byKey(const ValueKey('shell-sidebar-collapse-btn')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AppSidebarNav), findsNothing);
+        expect(find.byType(AppNavRail), findsOneWidget);
+
+        await tester
+            .tap(find.byKey(const ValueKey('shell-sidebar-expand-btn')));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(AppSidebarNav), findsOneWidget);
+        expect(find.byType(AppNavRail), findsNothing);
+      },
+    );
   });
 }

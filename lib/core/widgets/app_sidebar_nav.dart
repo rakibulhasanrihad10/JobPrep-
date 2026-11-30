@@ -8,6 +8,8 @@ import 'package:job_prep/core/widgets/app_nav_badge.dart';
 import 'package:job_prep/core/widgets/app_nav_item.dart';
 import 'package:job_prep/core/widgets/glass_button.dart';
 import 'package:job_prep/core/widgets/glass_sidebar.dart';
+import 'package:job_prep/core/widgets/theme_toggle_button.dart';
+import 'package:job_prep/features/migration/presentation/widgets/guest_mode_shell_badge.dart';
 import 'package:job_prep/features/notifications/presentation/widgets/notifications_bell_button.dart';
 
 /// Permanent glass sidebar navigation for expanded / desktop viewports (> 1024 px).
@@ -20,6 +22,7 @@ class AppSidebarNav extends StatelessWidget {
     this.width = 260.0,
     this.inboxCount = 0,
     this.onQuickCapture,
+    this.onCollapse,
   });
 
   /// Currently selected navigation destination.
@@ -36,6 +39,9 @@ class AppSidebarNav extends StatelessWidget {
 
   /// Optional callback opening the Quick Capture dialog.
   final VoidCallback? onQuickCapture;
+
+  /// Optional callback collapsing the desktop sidebar into a compact rail.
+  final VoidCallback? onCollapse;
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +78,7 @@ class AppSidebarNav extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.appTitle,
-                  style: textStyles.titleLarge.copyWith(
+                  style: textStyles.titleMedium.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colors.textPrimary,
                   ),
@@ -81,7 +87,33 @@ class AppSidebarNav extends StatelessWidget {
                 ),
               ),
               SizedBox(width: spacing.xs),
+              const ThemeToggleButton(),
+              SizedBox(width: spacing.xs),
               const NotificationsBellButton(),
+              if (onCollapse != null) ...[
+                SizedBox(width: spacing.xs),
+                Tooltip(
+                  message: l10n.navCollapseSidebar,
+                  child: Semantics(
+                    button: true,
+                    label: l10n.navCollapseSidebar,
+                    child: InkWell(
+                      key: const ValueKey('shell-sidebar-collapse-btn'),
+                      borderRadius: tokens.radii.buttonRadius,
+                      onTap: onCollapse,
+                      child: SizedBox(
+                        width: 28,
+                        height: 36,
+                        child: Icon(
+                          Icons.keyboard_double_arrow_left_rounded,
+                          size: 18,
+                          color: colors.textSecondary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ],
           ),
           if (onQuickCapture != null) ...[
@@ -106,6 +138,7 @@ class AppSidebarNav extends StatelessWidget {
           ],
         ],
       ),
+      footer: const GuestModeShellBadge(),
       children: AppNavItem.values.map((item) {
         return Padding(
           padding: EdgeInsets.only(bottom: spacing.xs),

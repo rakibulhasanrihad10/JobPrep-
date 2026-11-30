@@ -1,13 +1,20 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:job_prep/core/localization/app_localizations_extension.dart';
 import 'package:job_prep/core/theme/app_theme_tokens.dart';
+import 'package:job_prep/core/theme/reduce_effects_controller.dart';
 import 'package:job_prep/core/widgets/app_bottom_nav_bar.dart';
 import 'package:job_prep/core/widgets/app_nav_item.dart';
 import 'package:job_prep/core/widgets/app_nav_rail.dart';
 import 'package:job_prep/core/widgets/app_sidebar_nav.dart';
 import 'package:job_prep/core/widgets/glass_button.dart';
+import 'package:job_prep/core/widgets/sidebar_collapse_controller.dart';
+import 'package:job_prep/core/widgets/theme_toggle_button.dart';
+import 'package:job_prep/features/migration/presentation/widgets/guest_mode_shell_badge.dart';
 import 'package:job_prep/features/notifications/presentation/widgets/notifications_bell_button.dart';
 
 /// Responsive application scaffold adapting between compact (< 600 px),
@@ -17,7 +24,7 @@ import 'package:job_prep/features/notifications/presentation/widgets/notificatio
 /// 600 - 1024 px: Compact frosted navigation rail.
 /// Above 1024 px: Permanent glass sidebar with content constrained to 1200 px
 /// max width.
-class AppScaffold extends StatelessWidget {
+class AppScaffold extends ConsumerWidget {
   /// Creates an [AppScaffold].
   const AppScaffold({
     required this.currentPath,
@@ -40,7 +47,7 @@ class AppScaffold extends StatelessWidget {
   final VoidCallback? onQuickCapture;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tokens = context.tokens;
     final colors = tokens.colors;
     final spacing = tokens.spacing;
@@ -112,6 +119,12 @@ class AppScaffold extends StatelessWidget {
                               ),
                             ),
                             const Spacer(),
+                            const GuestModeShellBadge(
+                              layout: GuestBadgeLayout.icon,
+                            ),
+                            SizedBox(width: spacing.xs),
+                            const ThemeToggleButton(),
+                            SizedBox(width: spacing.xs),
                             const NotificationsBellButton(),
                           ],
                         ),
@@ -177,15 +190,48 @@ class AppScaffold extends StatelessWidget {
               );
             }
 
+            final isSidebarCollapsed = ref.watch(sidebarCollapsedProvider);
+            final reduceEffects = ref.watch(reduceEffectsProvider);
+
             return Scaffold(
               backgroundColor: colors.background,
               body: Row(
                 children: [
-                  AppSidebarNav(
-                    currentItem: currentItem,
-                    inboxCount: inboxCount,
-                    onQuickCapture: onQuickCapture,
-                    onSelect: onNavigate,
+                  AnimatedSwitcher(
+                    duration:
+                        reduceEffects ? Duration.zero : tokens.durations.normal,
+                    switchInCurve: Curves.easeOutCubic,
+                    switchOutCurve: Curves.easeInCubic,
+                    transitionBuilder: (child, animation) => SizeTransition(
+                      axis: Axis.horizontal,
+                      sizeFactor: animation,
+                      child: child,
+                    ),
+                    child: isSidebarCollapsed
+                        ? AppNavRail(
+                            key: const ValueKey('desktop-collapsed-rail'),
+                            currentItem: currentItem,
+                            inboxCount: inboxCount,
+                            onQuickCapture: onQuickCapture,
+                            onSelect: onNavigate,
+                            onExpand: () => unawaited(
+                              ref
+                                  .read(sidebarCollapsedProvider.notifier)
+                                  .toggle(),
+                            ),
+                          )
+                        : AppSidebarNav(
+                            key: const ValueKey('desktop-expanded-sidebar'),
+                            currentItem: currentItem,
+                            inboxCount: inboxCount,
+                            onQuickCapture: onQuickCapture,
+                            onSelect: onNavigate,
+                            onCollapse: () => unawaited(
+                              ref
+                                  .read(sidebarCollapsedProvider.notifier)
+                                  .toggle(),
+                            ),
+                          ),
                   ),
                   Expanded(
                     child: Align(

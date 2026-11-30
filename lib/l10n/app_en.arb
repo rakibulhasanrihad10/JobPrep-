@@ -24,11 +24,11 @@
   "@systemTheme": {
     "description": "System theme option label"
   },
-  "lightTheme": "Light Theme (Navy & Gold)",
+  "lightTheme": "Light Theme (Paper & Forest)",
   "@lightTheme": {
     "description": "Light theme option label"
   },
-  "darkTheme": "Dark Theme (Deep Navy & Gold)",
+  "darkTheme": "Dark Theme (Graphite & Forest)",
   "@darkTheme": {
     "description": "Dark theme option label"
   },
@@ -4925,6 +4925,50 @@
   "@todayDoNextTitle": {
     "description": "Card title for top prioritized next action on Today screen"
   },
+  "todayDoNextSubtitle": "Your highest priority tasks for today",
+  "@todayDoNextSubtitle": {
+    "description": "Subtitle below Do this next title"
+  },
+  "todayTwoDaysSectionTitle": "Two days",
+  "@todayTwoDaysSectionTitle": {
+    "description": "Section title for upcoming tasks in the next 2 days"
+  },
+  "todayTwoDaysSubtitle": "Your upcoming study tasks for the next 2 days",
+  "@todayTwoDaysSubtitle": {
+    "description": "Subtitle below Two days section title"
+  },
+  "todayUpcomingItemsAvailable": "{count, plural, =0{No items available} =1{1 item available} other{{formattedCount} items available}}",
+  "@todayUpcomingItemsAvailable": {
+    "description": "Pill badge showing count of available upcoming items",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "formattedCount": {
+        "type": "String"
+      }
+    }
+  },
+  "todayViewAllButton": "View all",
+  "@todayViewAllButton": {
+    "description": "Action label to view all items"
+  },
+  "todayPlanCardTitle": "Today's plan",
+  "@todayPlanCardTitle": {
+    "description": "Card title for Today's plan progress bar in Do this next"
+  },
+  "todayGoalEncouragement": "Keep going! Your goal is within reach.",
+  "@todayGoalEncouragement": {
+    "description": "Encouragement text in today's study targets card"
+  },
+  "todayOpenCalendarButton": "Open calendar",
+  "@todayOpenCalendarButton": {
+    "description": "Button to open calendar from upcoming exams card"
+  },
+  "todaySetStudyPlanButton": "Set study plan",
+  "@todaySetStudyPlanButton": {
+    "description": "Button to set study plan from today's study targets card"
+  },
   "todayDoNextPriorityDeadline": "Urgent deadline",
   "@todayDoNextPriorityDeadline": {
     "description": "Priority badge when top action is a circular deadline within 2 days"
@@ -7005,5 +7049,13 @@
   "weeklyReviewTopicsCompletedTitle": "Topics Completed",
   "@weeklyReviewTopicsCompletedTitle": {
     "description": "Metric tile title for topics completed in weekly review"
+  },
+  "navCollapseSidebar": "Collapse sidebar",
+  "@navCollapseSidebar": {
+    "description": "Tooltip and semantics label for collapsing desktop sidebar"
+  },
+  "navExpandSidebar": "Expand sidebar",
+  "@navExpandSidebar": {
+    "description": "Tooltip and semantics label for expanding collapsed desktop sidebar"
   }
 }

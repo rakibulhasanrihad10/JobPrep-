@@ -137,13 +137,13 @@ abstract class AppLocalizations {
   /// Light theme option label
   ///
   /// In en, this message translates to:
-  /// **'Light Theme (Navy & Gold)'**
+  /// **'Light Theme (Paper & Forest)'**
   String get lightTheme;
 
   /// Dark theme option label
   ///
   /// In en, this message translates to:
-  /// **'Dark Theme (Deep Navy & Gold)'**
+  /// **'Dark Theme (Graphite & Forest)'**
   String get darkTheme;
 
   /// Header for language settings card
@@ -5988,6 +5988,60 @@ abstract class AppLocalizations {
   /// **'Do this next'**
   String get todayDoNextTitle;
 
+  /// Subtitle below Do this next title
+  ///
+  /// In en, this message translates to:
+  /// **'Your highest priority tasks for today'**
+  String get todayDoNextSubtitle;
+
+  /// Section title for upcoming tasks in the next 2 days
+  ///
+  /// In en, this message translates to:
+  /// **'Two days'**
+  String get todayTwoDaysSectionTitle;
+
+  /// Subtitle below Two days section title
+  ///
+  /// In en, this message translates to:
+  /// **'Your upcoming study tasks for the next 2 days'**
+  String get todayTwoDaysSubtitle;
+
+  /// Pill badge showing count of available upcoming items
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No items available} =1{1 item available} other{{formattedCount} items available}}'**
+  String todayUpcomingItemsAvailable(int count, String formattedCount);
+
+  /// Action label to view all items
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get todayViewAllButton;
+
+  /// Card title for Today's plan progress bar in Do this next
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get todayPlanCardTitle;
+
+  /// Encouragement text in today's study targets card
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going! Your goal is within reach.'**
+  String get todayGoalEncouragement;
+
+  /// Button to open calendar from upcoming exams card
+  ///
+  /// In en, this message translates to:
+  /// **'Open calendar'**
+  String get todayOpenCalendarButton;
+
+  /// Button to set study plan from today's study targets card
+  ///
+  /// In en, this message translates to:
+  /// **'Set study plan'**
+  String get todaySetStudyPlanButton;
+
   /// Priority badge when top action is a circular deadline within 2 days
   ///
   /// In en, this message translates to:
@@ -8535,6 +8589,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Topics Completed'**
   String get weeklyReviewTopicsCompletedTitle;
+
+  /// Tooltip and semantics label for collapsing desktop sidebar
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get navCollapseSidebar;
+
+  /// Tooltip and semantics label for expanding collapsed desktop sidebar
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get navExpandSidebar;
 }
 
 class _AppLocalizationsDelegate
